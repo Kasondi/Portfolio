@@ -6,17 +6,18 @@ A full-stack personal site: your CV (profile, experience, education, skills), a 
 |----------|------|
 | Backend  | Django 5 + Django REST Framework, PostgreSQL (SQLite locally), Django admin as your CMS |
 | Frontend | React 18 + TypeScript + Vite, React Router, Markdown rendering of READMEs |
-| Hosting  | One Docker image (Django serves the API **and** the built React app via WhiteNoise); Render blueprint (`/render.yaml`) included |
+| Hosting  | One Docker image (Django serves the API **and** the built React app via WhiteNoise); Render blueprint (`render.yaml`) included |
 | Automation | Hourly GitHub Action + GitHub webhooks + a "Sync now" button in the admin |
 
 ```
-portfolio/
+.
 ├── backend/            Django project
 │   ├── config/         settings, urls
 │   └── core/           models, API, GitHub sync, admin, tests
 ├── frontend/           React app (src/pages, src/components)
 ├── Dockerfile          builds the frontend, then runs Django + gunicorn
-(render.yaml at the repo root: one-click deploy on Render, web service + Postgres)
+├── render.yaml         one-click deploy on Render (web service + Postgres)
+└── .github/workflows/  CI tests + hourly GitHub sync
 ```
 
 ## How the auto-update works
@@ -29,7 +30,7 @@ Every GitHub repository you own becomes a **Project**. A sync:
 
 A sync runs in three ways:
 
-1. **Every hour**, via `.github/workflows/portfolio-sync.yml`. This is what picks up brand-new repositories.
+1. **Every hour**, via `.github/workflows/sync.yml`. This is what picks up brand-new repositories.
 2. **Instantly**, via a GitHub webhook on push/edit events.
 3. **On demand**, via the **Sync from GitHub now** button in *Admin → Projects*, or `python manage.py sync_github`.
 
