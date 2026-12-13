@@ -74,7 +74,7 @@ Run the tests with `python manage.py test` (backend) and `npm run build` (fronte
 
 1. Push this repo to GitHub, then in Render choose **New → Blueprint** and select it. `render.yaml` creates the web service and a Postgres database, and generates `DJANGO_SECRET_KEY`, `SYNC_API_TOKEN` and `GITHUB_WEBHOOK_SECRET`.
 2. Optional: set `GITHUB_TOKEN` to a [fine-grained token](https://github.com/settings/personal-access-tokens) with *Metadata: read* and *Contents: read* on all your repos.
-3. Open the Render **Shell** and run `python manage.py createsuperuser`, `python manage.py seed_portfolio` and `python manage.py sync_github`.
+3. In the service's **Environment** tab, set `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_EMAIL` and `DJANGO_SUPERUSER_PASSWORD`, then save (this redeploys). On every start the site runs migrations, loads `content/cv.json` into empty sections and creates that admin user if it doesn't exist yet, so no Shell access is needed (Render's free plan has none). Then log in at `/admin` and click **Projects → Sync from GitHub now**.
 4. **Hourly auto-sync:** in this GitHub repo, go to *Settings → Secrets and variables → Actions* and add:
    - `PORTFOLIO_URL`: your site URL, e.g. `https://portfolio-xxxx.onrender.com`
    - `PORTFOLIO_SYNC_TOKEN`: the `SYNC_API_TOKEN` value from Render
@@ -85,6 +85,8 @@ Run the tests with `python manage.py test` (backend) and `npm run build` (fronte
    - Events: *Pushes* and *Repositories*
 
    (A GitHub App or org webhook covers all repos at once. The hourly sync catches new repos either way.)
+
+> **Free plan notes:** the site sleeps after 15 minutes without visitors, so the first visit afterwards takes about a minute to load. Render's free Postgres database expires after 30 days. Before then, upgrade it or point `DATABASE_URL` at another free Postgres host (e.g. Neon). Your CV content reloads automatically from `content/cv.json` and projects re-sync from GitHub, but edits made only in the admin would need redoing.
 
 The Docker image runs on any container host too (Fly.io, Railway, a VPS). Set the same environment variables there; see `backend/.env.example`.
 
