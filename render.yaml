@@ -25,6 +25,12 @@ services:
         value: portfolio   # don't list this website's own repo as a project
       - key: GITHUB_PUBLISH_PRIVATE_REPOS
         value: "0"
+      - key: DJANGO_SUPERUSER_USERNAME
+        sync: false   # your admin login name
+      - key: DJANGO_SUPERUSER_EMAIL
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false   # choose a strong password; only used to create the account once
       - key: SYNC_API_TOKEN
         generateValue: true
       - key: GITHUB_WEBHOOK_SECRET
