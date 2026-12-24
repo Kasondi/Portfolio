@@ -81,6 +81,10 @@ def stats(request):
 
 class ContactCreateView(generics.CreateAPIView):
     serializer_class = ContactMessageSerializer
+    # Public form: ignore any admin login in the same browser, which would otherwise make
+    # Django REST Framework demand a CSRF token and reject the message.
+    authentication_classes = []
+    permission_classes = []
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = "contact"
 

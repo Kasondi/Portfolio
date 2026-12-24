@@ -245,3 +245,23 @@ class CoverImageTests(TestCase):
         client.repos = [repo(1, "risk-models", pushed_at="2026-03-01T00:00:00Z")]
         github_sync.sync_all(client=client)
         self.assertEqual(Project.objects.get().image_url, "https://example.com/mine.png")
+
+
+class ContactFormTests(TestCase):
+    def test_message_is_accepted_even_when_logged_in_to_admin(self):
+        from django.contrib.auth.models import User
+        from django.test import Client
+        from core.models import ContactMessage
+
+        User.objects.create_superuser("admin", "a@example.com", "pw")
+        client = Client(enforce_csrf_checks=True)
+        client.login(username="admin", password="pw")
+        body = {"name": "Recruiter", "email": "r@example.com", "message": "Hello", "website": ""}
+        resp = client.post("/api/contact/", json.dumps(body), content_type="application/json")
+        self.assertEqual(resp.status_code, 201, resp.content)
+        self.assertEqual(ContactMessage.objects.count(), 1)
+
+    def test_honeypot_still_blocks_bots(self):
+        body = {"name": "Bot", "email": "b@example.com", "message": "spam", "website": "http://spam"}
+        resp = self.client.post("/api/contact/", json.dumps(body), content_type="application/json")
+        self.assertEqual(resp.status_code, 400)

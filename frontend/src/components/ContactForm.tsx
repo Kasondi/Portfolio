@@ -16,10 +16,13 @@ export default function ContactForm() {
       form.reset();
       setStatus({ kind: "sent" });
     } catch (err) {
+      const status = err instanceof ApiError ? err.status : 0;
       const message =
-        err instanceof ApiError && err.status === 429
-          ? "Too many messages — please try again later."
-          : "Couldn't send your message. Please check the fields and try again.";
+        status === 429
+          ? "Too many messages. Please try again later."
+          : status === 400
+            ? "Couldn't send your message. Please check the fields and try again."
+            : "Couldn't send your message right now. Please try again in a minute.";
       setStatus({ kind: "error", message });
     }
   }
