@@ -9,7 +9,7 @@ class ProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = Profile
         fields = [
-            "name", "headline", "availability", "bio", "location", "email", "avatar_url",
+            "name", "headline", "availability", "highlights", "bio", "location", "email", "avatar_url",
             "github_url", "linkedin_url", "website_url", "cv",
         ]
 

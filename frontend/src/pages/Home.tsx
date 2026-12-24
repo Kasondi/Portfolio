@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
-import { api, type Skill } from "../api";
+import { api } from "../api";
 import { useAsync, useDocumentTitle } from "../hooks";
 import { formatRange } from "../format";
 import { useProfile } from "../components/Layout";
 import ProjectCard from "../components/ProjectCard";
 import Markdown from "../components/Markdown";
 import ContactForm from "../components/ContactForm";
+import SkillsSection from "../components/SkillsSection";
 import { ErrorState, Loading } from "../components/States";
 
 export default function Home() {
@@ -52,7 +53,7 @@ function Hero() {
 
   return (
     <section className="hero">
-      <div className={profile?.avatar_url ? "container hero-grid" : "container"}>
+      <div className={profile?.avatar_url || profile?.highlights?.length ? "container hero-grid" : "container"}>
         <div>
           {profile?.location && <p className="eyebrow">{profile.location}</p>}
           <h1>{profile?.name ?? " "}</h1>
@@ -76,9 +77,19 @@ function Hero() {
             )}
           </div>
         </div>
-        {profile?.avatar_url && (
+        {(profile?.avatar_url || !!profile?.highlights?.length) && (
           <div className="hero-side">
-            <img className="avatar" src={profile.avatar_url} alt={profile.name} />
+            {profile.avatar_url && <img className="avatar" src={profile.avatar_url} alt={profile.name} />}
+            {!!profile.highlights?.length && (
+              <dl className="card glance">
+                {profile.highlights.map((h) => (
+                  <div key={h.label}>
+                    <dt>{h.label}</dt>
+                    <dd>{h.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </div>
         )}
       </div>
@@ -152,44 +163,6 @@ function ExperienceSection() {
             </ol>
           </div>
         )}
-      </div>
-    </section>
-  );
-}
-
-function SkillsSection() {
-  const { data } = useAsync(() => api.skills(), []);
-  if (!data?.length) return null;
-  const groups = data.reduce<Record<string, Skill[]>>((acc, s) => {
-    (acc[s.category] ??= []).push(s);
-    return acc;
-  }, {});
-
-  return (
-    <section id="skills" className="section">
-      <div className="container">
-        <h2>Skills</h2>
-        <div className="skills-grid">
-          {Object.entries(groups).map(([category, skills]) => (
-            <div key={category} className="card skill-group">
-              <h3>{category}</h3>
-              <ul>
-                {skills.map((s) => (
-                  <li key={s.id}>
-                    <span>{s.name}</span>
-                    {s.level > 0 && (
-                      <span className="meter" aria-label={`${s.level} out of 5`}>
-                        {[1, 2, 3, 4, 5].map((i) => (
-                          <span key={i} className={i <= s.level ? "on" : ""} />
-                        ))}
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );

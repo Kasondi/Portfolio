@@ -2,6 +2,7 @@ export interface Profile {
   name: string;
   headline: string;
   availability: string;
+  highlights: { label: string; value: string }[];
   bio: string;
   location: string;
   email: string;

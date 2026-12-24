@@ -11,6 +11,12 @@ class Profile(models.Model):
         max_length=200, blank=True, help_text="Shown as a highlight under your name, e.g. what roles you're seeking."
     )
     bio = models.TextField(blank=True, help_text="Markdown supported.")
+    highlights = models.JSONField(
+        default=list,
+        blank=True,
+        help_text='"At a glance" facts beside your name, e.g. '
+        '[{"label": "IFoA", "value": "On track for up to 5 exemptions"}]',
+    )
     location = models.CharField(max_length=120, blank=True)
     email = models.EmailField(blank=True, help_text="Shown publicly on the site if set.")
     avatar_url = models.URLField(blank=True)

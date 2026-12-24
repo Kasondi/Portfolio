@@ -37,6 +37,11 @@ class FakeClient:
         self.readme_calls += 1
         return f"# README for {full_name}"
 
+    files: set = set()
+
+    def file_exists(self, full_name, path):
+        return f"{full_name}/{path}" in self.files
+
 
 @override_settings(GITHUB_USERNAME="Kasondi", GITHUB_PUBLISH_PRIVATE_REPOS=False, GITHUB_EXCLUDE_REPOS=[])
 class SyncTests(TestCase):
@@ -188,3 +193,55 @@ class SeedContentTests(TestCase):
         call_command("seed_portfolio", "--replace", verbosity=0)
         self.assertEqual(Profile.load().headline, "Actuarial Science student, University of Essex")
         self.assertEqual(Project.objects.count(), count)  # no duplicates
+
+
+class RoutingTests(TestCase):
+    def test_admin_and_api_without_trailing_slash_redirect(self):
+        self.assertRedirects(self.client.get("/admin"), "/admin/", status_code=301, fetch_redirect_response=False)
+        self.assertRedirects(self.client.get("/api/projects"), "/api/projects/", status_code=301, fetch_redirect_response=False)
+
+    def test_other_paths_still_reach_the_website(self):
+        from django.urls import resolve
+
+        for path in ["/", "/projects", "/projects/risk-models", "/administrator", "/apis"]:
+            self.assertEqual(resolve(path).url_name, "spa", path)
+
+
+class SeedFillBlanksTests(TestCase):
+    def test_existing_profile_gets_new_fields_but_keeps_edits(self):
+        from django.core.management import call_command
+        from core.models import Profile
+
+        Profile.objects.create(name="Catherine Kasondi", headline="Edited in admin")
+        call_command("seed_portfolio", verbosity=0)
+        p = Profile.load()
+        self.assertEqual(p.headline, "Edited in admin")
+        self.assertTrue(any(h["label"] == "IFoA" for h in p.highlights))
+        self.assertEqual(p.location, "Colchester, UK")  # blank before, now filled
+
+
+@override_settings(GITHUB_USERNAME="Kasondi", GITHUB_PUBLISH_PRIVATE_REPOS=False, GITHUB_EXCLUDE_REPOS=[])
+class CoverImageTests(TestCase):
+    COVER = "https://github.com/Kasondi/risk-models/raw/HEAD/docs/cover.png"
+
+    def test_repo_cover_is_used_and_follows_the_repo(self):
+        client = FakeClient([repo(1, "risk-models"), repo(2, "plain")])
+        client.files = {"Kasondi/risk-models/docs/cover.png"}
+        github_sync.sync_all(client=client)
+        self.assertEqual(Project.objects.get(github_id=1).image_url, self.COVER)
+        self.assertEqual(Project.objects.get(github_id=2).image_url, "")
+
+        # Cover deleted from the repo -> removed from the site on the next change.
+        client.files = set()
+        client.repos = [repo(1, "risk-models", pushed_at="2026-03-01T00:00:00Z")]
+        github_sync.sync_all(client=client)
+        self.assertEqual(Project.objects.get(github_id=1).image_url, "")
+
+    def test_image_chosen_in_admin_is_kept(self):
+        client = FakeClient([repo(1, "risk-models")])
+        github_sync.sync_all(client=client)
+        Project.objects.update(image_url="https://example.com/mine.png")
+        client.files = {"Kasondi/risk-models/docs/cover.png"}
+        client.repos = [repo(1, "risk-models", pushed_at="2026-03-01T00:00:00Z")]
+        github_sync.sync_all(client=client)
+        self.assertEqual(Project.objects.get().image_url, "https://example.com/mine.png")
