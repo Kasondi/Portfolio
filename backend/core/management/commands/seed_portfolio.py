@@ -30,12 +30,21 @@ class Command(BaseCommand):
         data = json.loads(Path(file).read_text(encoding="utf-8"))
         loaded = []
 
-        if replace or not Profile.load():
-            profile = Profile.load() or Profile()
+        profile = Profile.load()
+        if replace or not profile:
+            profile = profile or Profile()
             for key, value in data.get("profile", {}).items():
                 setattr(profile, key, value)
             profile.save()
             loaded.append("profile")
+        else:
+            # Fill only fields that are still blank (e.g. ones added in a later version).
+            blanks = [k for k, v in data.get("profile", {}).items() if v and not getattr(profile, k, None)]
+            for key in blanks:
+                setattr(profile, key, data["profile"][key])
+            if blanks:
+                profile.save()
+                loaded.append(f"profile ({', '.join(blanks)})")
 
         for model, key in [(Experience, "experience"), (Education, "education"), (Skill, "skills")]:
             if replace:

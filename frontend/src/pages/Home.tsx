@@ -53,7 +53,7 @@ function Hero() {
 
   return (
     <section className="hero">
-      <div className={profile?.avatar_url ? "container hero-grid" : "container"}>
+      <div className={profile?.avatar_url || profile?.highlights?.length ? "container hero-grid" : "container"}>
         <div>
           {profile?.location && <p className="eyebrow">{profile.location}</p>}
           <h1>{profile?.name ?? " "}</h1>
@@ -77,9 +77,19 @@ function Hero() {
             )}
           </div>
         </div>
-        {profile?.avatar_url && (
+        {(profile?.avatar_url || !!profile?.highlights?.length) && (
           <div className="hero-side">
-            <img className="avatar" src={profile.avatar_url} alt={profile.name} />
+            {profile.avatar_url && <img className="avatar" src={profile.avatar_url} alt={profile.name} />}
+            {!!profile.highlights?.length && (
+              <dl className="card glance">
+                {profile.highlights.map((h) => (
+                  <div key={h.label}>
+                    <dt>{h.label}</dt>
+                    <dd>{h.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </div>
         )}
       </div>
