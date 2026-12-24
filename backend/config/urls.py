@@ -14,4 +14,4 @@ urlpatterns = [
 ]
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 # Everything else is handled by the React router.
-urlpatterns += [re_path(r"^(?!api/|admin/|static/|media/).*$", spa, name="spa")]
+urlpatterns += [re_path(r"^(?!(?:api|admin|static|media)(?:/|$)).*$", spa, name="spa")]
