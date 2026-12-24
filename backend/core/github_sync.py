@@ -104,6 +104,16 @@ class GitHubClient:
             return ""
         return resp.text[:MAX_README_CHARS]
 
+    def file_exists(self, full_name: str, path: str) -> bool:
+        return self._get(f"{API}/repos/{full_name}/contents/{path}").status_code == 200
+
+
+COVER_PATH = "docs/cover.png"
+
+
+def _cover_url(full_name: str) -> str:
+    return f"https://github.com/{full_name}/raw/HEAD/{COVER_PATH}"
+
 
 def _humanize(repo_name: str) -> str:
     """'risk-models' -> 'Risk Models'."""
@@ -164,6 +174,12 @@ def upsert_repo(client: GitHubClient, repo: dict, result: SyncResult) -> Project
         project.summary = (repo.get("description") or "")[:300]
         if readme_stale:
             project.description = client.get_readme(repo["full_name"])
+
+    # A repo can supply its own cover picture by adding docs/cover.png. Checked only when the
+    # repo changed, and never replaces an image chosen by hand in the admin.
+    auto_cover = _cover_url(repo["full_name"])
+    if readme_stale and project.image_url in ("", auto_cover):
+        project.image_url = auto_cover if client.file_exists(repo["full_name"], COVER_PATH) else ""
 
     project.save()
     (result.created if is_new else result.updated).append(project.repo_full_name)
