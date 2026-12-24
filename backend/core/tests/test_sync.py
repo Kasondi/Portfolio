@@ -188,3 +188,15 @@ class SeedContentTests(TestCase):
         call_command("seed_portfolio", "--replace", verbosity=0)
         self.assertEqual(Profile.load().headline, "Actuarial Science student, University of Essex")
         self.assertEqual(Project.objects.count(), count)  # no duplicates
+
+
+class RoutingTests(TestCase):
+    def test_admin_and_api_without_trailing_slash_redirect(self):
+        self.assertRedirects(self.client.get("/admin"), "/admin/", status_code=301, fetch_redirect_response=False)
+        self.assertRedirects(self.client.get("/api/projects"), "/api/projects/", status_code=301, fetch_redirect_response=False)
+
+    def test_other_paths_still_reach_the_website(self):
+        from django.urls import resolve
+
+        for path in ["/", "/projects", "/projects/risk-models", "/administrator", "/apis"]:
+            self.assertEqual(resolve(path).url_name, "spa", path)
