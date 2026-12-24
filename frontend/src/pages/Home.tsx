@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
-import { api, type Skill } from "../api";
+import { api } from "../api";
 import { useAsync, useDocumentTitle } from "../hooks";
 import { formatRange } from "../format";
 import { useProfile } from "../components/Layout";
 import ProjectCard from "../components/ProjectCard";
 import Markdown from "../components/Markdown";
 import ContactForm from "../components/ContactForm";
+import SkillsSection from "../components/SkillsSection";
 import { ErrorState, Loading } from "../components/States";
 
 export default function Home() {
@@ -152,44 +153,6 @@ function ExperienceSection() {
             </ol>
           </div>
         )}
-      </div>
-    </section>
-  );
-}
-
-function SkillsSection() {
-  const { data } = useAsync(() => api.skills(), []);
-  if (!data?.length) return null;
-  const groups = data.reduce<Record<string, Skill[]>>((acc, s) => {
-    (acc[s.category] ??= []).push(s);
-    return acc;
-  }, {});
-
-  return (
-    <section id="skills" className="section">
-      <div className="container">
-        <h2>Skills</h2>
-        <div className="skills-grid">
-          {Object.entries(groups).map(([category, skills]) => (
-            <div key={category} className="card skill-group">
-              <h3>{category}</h3>
-              <ul>
-                {skills.map((s) => (
-                  <li key={s.id}>
-                    <span>{s.name}</span>
-                    {s.level > 0 && (
-                      <span className="meter" aria-label={`${s.level} out of 5`}>
-                        {[1, 2, 3, 4, 5].map((i) => (
-                          <span key={i} className={i <= s.level ? "on" : ""} />
-                        ))}
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );
