@@ -854,3 +854,27 @@ textarea:focus {
     display: none;
   }
 }
+
+/* "At a glance" panel beside the name */
+.glance {
+  width: 100%;
+  max-width: 380px;
+  margin: 0;
+  padding: 6px 20px;
+}
+.glance div {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.glance div:last-child {
+  border-bottom: 0;
+}
+.glance dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.glance dd {
+  margin: 2px 0 0;
+  font-weight: 500;
+}

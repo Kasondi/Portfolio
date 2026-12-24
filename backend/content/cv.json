@@ -3,6 +3,24 @@
     "name": "Catherine Kasondi",
     "headline": "Actuarial Science student, University of Essex",
     "availability": "Seeking a summer 2027 internship in actuarial, risk or data roles",
+    "highlights": [
+      {
+        "label": "Studying",
+        "value": "BSc Actuarial Science, University of Essex (Year 2)"
+      },
+      {
+        "label": "IFoA",
+        "value": "On track for up to 5 exemptions"
+      },
+      {
+        "label": "Graduating",
+        "value": "July 2028"
+      },
+      {
+        "label": "Tools",
+        "value": "Excel · R · Python"
+      }
+    ],
     "location": "Colchester, UK",
     "email": "katekasondi@gmail.com",
     "github_url": "https://github.com/Kasondi",
@@ -67,17 +85,50 @@
     }
   ],
   "skills": [
-    {"name": "Excel", "category": "Technical"},
-    {"name": "R (statistics)", "category": "Technical"},
-    {"name": "Python (basic, building)", "category": "Technical"},
-    {"name": "Statistics & financial modelling", "category": "Technical"},
-    {"name": "Data handling & analysis", "category": "Technical"},
-    {"name": "AI tools (drafting & Excel modelling, results checked)", "category": "Technical"},
-    {"name": "Record-keeping", "category": "Professional"},
-    {"name": "Problem-solving", "category": "Professional"},
-    {"name": "Attention to detail", "category": "Professional"},
-    {"name": "Written & verbal communication", "category": "Professional"},
-    {"name": "Teamwork", "category": "Professional"}
+    {
+      "name": "Excel",
+      "category": "Technical"
+    },
+    {
+      "name": "R (statistics)",
+      "category": "Technical"
+    },
+    {
+      "name": "Python (basic, building)",
+      "category": "Technical"
+    },
+    {
+      "name": "Statistics & financial modelling",
+      "category": "Technical"
+    },
+    {
+      "name": "Data handling & analysis",
+      "category": "Technical"
+    },
+    {
+      "name": "AI tools (drafting & Excel modelling, results checked)",
+      "category": "Technical"
+    },
+    {
+      "name": "Record-keeping",
+      "category": "Professional"
+    },
+    {
+      "name": "Problem-solving",
+      "category": "Professional"
+    },
+    {
+      "name": "Attention to detail",
+      "category": "Professional"
+    },
+    {
+      "name": "Written & verbal communication",
+      "category": "Professional"
+    },
+    {
+      "name": "Teamwork",
+      "category": "Professional"
+    }
   ],
   "projects": [
     {
@@ -87,7 +138,11 @@
       "status": "completed",
       "summary": "Taught budgeting and core numerical concepts to about 100 scouts in Nairobi over two months.",
       "description": "## Overview\nA financial literacy programme for scouts in Nairobi, delivered to about 100 participants over two months.\n\n## What I did\n- Planned the content and coordinated delivery.\n- Taught budgeting and core numerical concepts to mixed-age audiences.\n- Managed logistics, timelines and stakeholders.",
-      "topics": ["financial-literacy", "leadership", "teaching"],
+      "topics": [
+        "financial-literacy",
+        "leadership",
+        "teaching"
+      ],
       "is_featured": true,
       "order": 1
     },
@@ -99,7 +154,11 @@
       "summary": "Researched gaps in support for student actuaries and presented recommendations to The Actuarial Society of Kenya.",
       "description": "## Overview\nA proposal to The Actuarial Society of Kenya (TASK) on how it could better support student actuaries.\n\n## What I did\n- Researched gaps in the support available to student actuaries.\n- Refined the recommendations with peer feedback.\n- Wrote the proposal document and presented it with slides.",
       "homepage_url": "https://canva.link/bkeyraymhzbudhv",
-      "topics": ["research", "actuarial-profession", "presentation"],
+      "topics": [
+        "research",
+        "actuarial-profession",
+        "presentation"
+      ],
       "is_featured": true,
       "order": 2
     },
@@ -109,7 +168,11 @@
       "summary": "Actuarial risk model: assess company risk and test counter-measures.",
       "description": "An actuarial model that quantifies a company's risk exposure and tests how counter-measures change the outcome.",
       "language": "Python",
-      "topics": ["actuarial", "risk", "simulation"],
+      "topics": [
+        "actuarial",
+        "risk",
+        "simulation"
+      ],
       "is_featured": true,
       "order": 3
     },
@@ -120,7 +183,11 @@
       "summary": "A pension-cost model on a public UK mortality table, with adjustable longevity, discount rate and inflation.",
       "description": "## Plan\n- Build the model on a public UK mortality table.\n- Make longevity, discount rate and inflation adjustable.\n- Add a one-page summary of the results.",
       "language": "Excel",
-      "topics": ["pensions", "mortality", "excel"],
+      "topics": [
+        "pensions",
+        "mortality",
+        "excel"
+      ],
       "order": 4
     }
   ]

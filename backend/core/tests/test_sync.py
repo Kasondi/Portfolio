@@ -200,3 +200,16 @@ class RoutingTests(TestCase):
 
         for path in ["/", "/projects", "/projects/risk-models", "/administrator", "/apis"]:
             self.assertEqual(resolve(path).url_name, "spa", path)
+
+
+class SeedFillBlanksTests(TestCase):
+    def test_existing_profile_gets_new_fields_but_keeps_edits(self):
+        from django.core.management import call_command
+        from core.models import Profile
+
+        Profile.objects.create(name="Catherine Kasondi", headline="Edited in admin")
+        call_command("seed_portfolio", verbosity=0)
+        p = Profile.load()
+        self.assertEqual(p.headline, "Edited in admin")
+        self.assertTrue(any(h["label"] == "IFoA" for h in p.highlights))
+        self.assertEqual(p.location, "Colchester, UK")  # blank before, now filled
