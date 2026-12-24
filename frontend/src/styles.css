@@ -1,4 +1,7 @@
 :root {
+  /* Brand colour: change these two to re-colour the flip cards */
+  --brand: #0f766e;
+  --brand-deep: #134e4a;
   --bg: #fbfbfa;
   --bg-alt: #f2f3f1;
   --surface: #ffffff;
@@ -761,4 +764,93 @@ textarea:focus {
 }
 .project-card-body > p.project-role {
   flex: none;
+}
+
+/* Skills: cards turn over like pages */
+.skills-stage .skills-grid {
+  perspective: 1400px;
+}
+.flip-card {
+  position: relative;
+  display: grid;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  border-radius: var(--radius);
+  outline-offset: 4px;
+}
+.flip-card:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.flip-card > * {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-card.armed {
+  transform: rotateY(180deg);
+}
+.flip-card.play {
+  animation: page-flip 1.15s cubic-bezier(0.25, 0.7, 0.25, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.flip-card.play li {
+  animation: skill-in 0.4s ease-out both;
+  animation-delay: calc(var(--d, 0ms) + 650ms + var(--i, 0) * 60ms);
+}
+.flip-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--radius);
+  color: #fff;
+  background:
+    radial-gradient(circle at 25% 20%, rgb(255 255 255 / 0.18), transparent 45%),
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.06) 0 12px, transparent 12px 24px),
+    linear-gradient(135deg, var(--brand), var(--brand-deep));
+  box-shadow: var(--shadow);
+}
+.flip-back-label {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.flip-back-count {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+@keyframes page-flip {
+  0% {
+    transform: rotateY(180deg) scale(0.92);
+  }
+  60% {
+    transform: rotateY(-14deg) scale(1.03);
+  }
+  80% {
+    transform: rotateY(5deg) scale(1);
+  }
+  100% {
+    transform: rotateY(0) scale(1);
+  }
+}
+@keyframes skill-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-card.armed {
+    transform: none;
+  }
+  .flip-card .flip-back {
+    display: none;
+  }
 }
